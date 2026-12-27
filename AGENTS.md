@@ -33,9 +33,14 @@ bun install                 # all workspaces
 bun run verify              # typecheck (hub + all subsystems) + bun test + build:all — THE definition of done
 bun test                    # all replay-as-test fixtures (root)
 bun run build:all           # hub + subsystems + main
+bun run gate                # verify; what `ci signoff` runs
 bun run serve:<name>        # serve a built subsystem's dist/ on :4567 (production smoke; NOT `dev`)
 bun run hub:dev             # Astro landing at localhost:4321/echo/
 ```
+
+## Shipping
+
+Changes reach `main` through a PR: push → `ci signoff` → `ship <pr#> --deploy --deploy-workflow pages.yml`. Sign off again after every push. There is no PR or nightly CI, and the Pages deploy only builds, so the local gate is the only test run.
 
 ## What to read before you touch anything (MANDATORY)
 
