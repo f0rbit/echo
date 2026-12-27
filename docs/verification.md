@@ -58,7 +58,7 @@ but the task still ends with a root-level `bun run verify` (cross-subsystem brea
 - Load the `git-workflow` skill for the commit template and checklist.
 - Message style follows the existing log: `feat(progress): ...`, `fix(arena,loot): ...`, `docs(agents): ...`, `chore: ...`.
 - One phase = one commit (per the global hard rules). Don't batch phases; don't skip the phase commit.
-- Push to `main` triggers the Pages deploy (`.github/workflows/pages.yml`) — after merge, the live URL is the final smoke surface.
+- Ship through a PR: push → `ci signoff` → `ship <pr#> --deploy --deploy-workflow pages.yml`. The merge to `main` triggers the Pages deploy (`.github/workflows/pages.yml`) — after it, the live URL is the final smoke surface.
 
 ## 5. Documentation upkeep (part of done, not optional)
 
