@@ -8,7 +8,7 @@
 
 > Maintained by the verification coder at each phase commit. Last updated: 2026-07-04.
 
-- **Done:** Phases 0–5 — `dungeon-walk`, `bestiary`, `arena`, `loot`, `progress` all live, plus the 5.9.x polish pass (floors/walls/lighting everywhere, arena game shell, pixel-font UI). All subsystems on forge v0.5.4.
+- **Done:** Phases 0–5 — `dungeon-walk`, `bestiary`, `arena`, `loot`, `progress` all live, plus the 5.9.x polish pass (floors/walls/lighting everywhere, arena game shell, pixel-font UI). All subsystems on forge v0.6.0.
 - **Next:** Phase 6 — `boss` (scripted 3-phase fight; expect the `forge.script` DSL work, see `PLAN.md` §4.6). Then Phase 7 `hub` subsystem, Phase 8 `main`.
 - **Watch out:** `main/` is NOT in root `workspaces` until Phase 8 (bun rejects empty workspace dirs). Open cross-repo items live in `.plans/backlog.md`.
 
