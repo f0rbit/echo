@@ -70,6 +70,7 @@
       }
       .badge.todo { background: var(--todo); color: #fff; }
       .badge.doing { background: var(--doing); color: #000; }
+      .badge.parked { background: #6e7681; color: #fff; }
       .badge.done { background: var(--done); color: #fff; }
       .badge.blocked { background: var(--blocked); color: #fff; }
       .badge.decision { background: var(--decision); color: #fff; }
@@ -219,7 +220,8 @@
     <main>
       <header>
         <h1>Plan: design-language — unification + polish pass (echo + forge)</h1>
-        <span class="badge todo">todo</span>
+        <p><strong>Status 2026-12-30 (owner):</strong> phases 0, 1 and 3 and tasks 2.4 and 2.5 are done (forge 0.6.0, echo#4). Everything else is parked.</p>
+        <span class="badge parked">parked</span>
         <p>Unify the visual + interaction design language across echo's five playable subsystems and the hub, fix the P0 debug-surface-in-production leak at its root (forge), bring every game to a written quality floor (font, shell screens, HUD, juice, lighting), make new-subsystem setup a copy of a living verified template, and finish with a docs-tightening pass. Companion forge workstream is small, docs-heavy, and ships exactly one behaviour change (debug gate) as v0.6.0. Audit findings from the completed code + screenshot tour are treated as ground truth. All LOC estimates below already include the repo's empirical 2.75x multiplier over naive budgets (AGENTS.md "LOC budgets understate by ~3x").</p>
       </header>
 
@@ -1026,7 +1028,7 @@ bun run verify                   # docs-only change; stays green</pre>
           <article class="task" id="task-2-1">
             <header>
               <h3>Task 2.1: JSDoc sweep over public factories</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1077,7 +1079,7 @@ bun run verify                   # docs-only change; stays green</pre>
           <article class="task" id="task-2-2">
             <header>
               <h3>Task 2.2: naming-convention doc (no renames)</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1127,7 +1129,7 @@ bun run verify                   # docs-only change; stays green</pre>
           <article class="task" id="task-2-3">
             <header>
               <h3>Task 2.3: BootOpts tier docs + README Result explainer</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1176,7 +1178,7 @@ bun run verify                   # docs-only change; stays green</pre>
           <article class="task" id="task-2-4">
             <header>
               <h3>Task 2.4: debug stats HUD anchors bottom-left</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge done">done</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1226,7 +1228,7 @@ bun run verify                   # docs-only change; stays green</pre>
           <article class="task" id="task-2-5">
             <header>
               <h3>Task 2.5: release forge v0.6.0</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge done">done</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1281,7 +1283,7 @@ bun run verify                   # docs-only change; stays green</pre>
           <article class="task" id="task-3-1">
             <header>
               <h3>Task 3.1: bump forge to ^0.6.0 across subsystems + verify debug posture</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge done">done</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1339,7 +1341,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-4-1">
             <header>
               <h3>Task 4.1: arena — pixel font + HUD</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1392,7 +1394,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-4-2">
             <header>
               <h3>Task 4.2: loot — pixel font + HUD placement</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1443,7 +1445,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-4-3">
             <header>
               <h3>Task 4.3: bestiary — pixel font + NEW survival-timer/HP HUD</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1494,7 +1496,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-4-4">
             <header>
               <h3>Task 4.4: dungeon-walk — pixel font + minimal HUD</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1545,7 +1547,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-4-5">
             <header>
               <h3>Task 4.5: progress — HUD placement to contract</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1599,7 +1601,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-5-1">
             <header>
               <h3>Task 5.1: progress — perk modal re-fit, tint decay, cookbook re-fit</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1651,7 +1653,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-5-2">
             <header>
               <h3>Task 5.2: arena — vignette investigation + normalisation</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1701,7 +1703,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-5-3">
             <header>
               <h3>Task 5.3: bestiary canvas centering + dungeon-walk pixel_perfect</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1750,7 +1752,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-5-4">
             <header>
               <h3>Task 5.4: fps-counter anomaly investigation</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1805,7 +1807,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-6-1">
             <header>
               <h3>Task 6.1: loot — 9-slice inventory modal (ui-kit consumer #2) + pickup juice</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1859,7 +1861,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-6-2">
             <header>
               <h3>Task 6.2: bestiary — juice floor (flash + particles)</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1916,7 +1918,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-7-1">
             <header>
               <h3>Task 7.1: bestiary — shell FSM + spawn grace</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -1970,7 +1972,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-7-2">
             <header>
               <h3>Task 7.2: dungeon-walk — shell FSM (menu only)</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2021,7 +2023,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-7-3">
             <header>
               <h3>Task 7.3: loot — shell FSM (menu only)</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2071,7 +2073,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-7-4">
             <header>
               <h3>Task 7.4: merge + re-record 3 replay fixtures</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2127,7 +2129,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-8-1">
             <header>
               <h3>Task 8.1: arena — spawn grace + menu renders over live scene</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2179,7 +2181,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-8-2">
             <header>
               <h3>Task 8.2: progress — shell FSM + spawn grace</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2234,7 +2236,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-8-3">
             <header>
               <h3>Task 8.3: merge + re-record arena + progress fixtures</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2289,7 +2291,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-9-1">
             <header>
               <h3>Task 9.1: per-game thumbnails + restrained pixel accent</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2346,7 +2348,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-10-1">
             <header>
               <h3>Task 10.1: subsystems/_template — minimal convention-complete stub game</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2398,7 +2400,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-10-2">
             <header>
               <h3>Task 10.2: tools/new-subsystem.ts + underscore deploy-exclusion</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2449,7 +2451,7 @@ curl -s http://localhost:4567/ | head -5   # freshness before screenshots</pre>
           <article class="task" id="task-10-3">
             <header>
               <h3>Task 10.3: rewrite docs/new-subsystem.md around the template</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
@@ -2504,7 +2506,7 @@ bun run verify</pre>
           <article class="task" id="task-11-1">
             <header>
               <h3>Task 11.1: sweep docs for post-plan reality</h3>
-              <span class="badge todo">todo</span>
+              <span class="badge parked">parked</span>
             </header>
             <dl class="meta">
               <dt>Files</dt>
