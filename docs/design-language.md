@@ -67,4 +67,4 @@ Decorative rng is tick-seeded, never `ctx.rng`. Juice entities stay out of world
 
 ## Debug surface
 
-Debug UI is never visible in production builds. Prod = off by default; `?debug=1` = explicit opt-in; localhost = auto-on; debug fixtures hard-code `debug: true`. (Forge v0.6.0 behaviour — lands with the forge 0.6 bump in phase 3; until then `is_dev()` v0.5.x applies.)
+Debug UI is never visible in production builds. Prod = off by default; `?debug=1` = explicit opt-in; localhost = auto-on; debug fixtures hard-code `debug: true`. (Forge ≥ 0.6.0; the backtick command palette is not gated yet, see `docs/forge.md`.)

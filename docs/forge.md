@@ -49,9 +49,11 @@ Spawn as `world.spawn([pos_c, p], [vel_c, v])` — pass each component-value pai
 
 ## Debug surface — `window.__forge` + `app.screenshot()` + palette
 
-Every subsystem boots forge v0.5.4+ with `debug: is_dev()` and an `app_id: "<subsystem>"` (debug fixtures hard-code `debug: true`). When the debug surface is on, forge attaches `window.__forge = { app, world, res, schedule, time, rng, palette, screenshot }` and registers builtin palette commands (`/screenshot`, `/dump-state`, `/pause`, `/resume`, `/step [n]`, `/slowmo <f>`, `/normal`). `App.screenshot()` is always callable — it just no-ops to an empty `Blob` when `debug: false`.
+Every subsystem boots forge v0.6.0+ with `debug: is_dev()` and an `app_id: "<subsystem>"` (debug fixtures hard-code `debug: true`). When the debug surface is on, forge attaches `window.__forge = { app, world, res, schedule, time, rng, palette, screenshot }` and registers builtin palette commands (`/screenshot`, `/dump-state`, `/pause`, `/resume`, `/step [n]`, `/slowmo <f>`, `/normal`). `App.screenshot()` is always callable — it just no-ops to an empty `Blob` when `debug: false`.
 
-`is_dev()` auto-detects via `__DEV__` global + `NODE_ENV`. **Don't roll your own dev/prod guard** — defer to forge so the dev/prod policy stays in one place.
+`is_dev()` resolves, first match wins: `?debug=1` / `?debug=0` in the URL → `__DEV__` global → `NODE_ENV === "development"` → localhost → **off**. Deployed pages have no `__forge` or stats HUD; append `?debug=1` to opt in live (e.g. `https://f0rbit.github.io/echo/progress/?debug=1`). `bun test` resolves to off. **Don't roll your own dev/prod guard** — defer to forge so the dev/prod policy stays in one place.
+
+The gate does not cover the command palette: forge 0.6.0 still opens it on backtick with debug off, so commands a game registers itself (progress's `/grant-xp` etc.) remain runnable on live pages.
 
 Chrome-DevTools-MCP recipes (preferred over synthetic-keyboard / `canvas.toDataURL()` workarounds — progress FRICTION.md §22):
 
