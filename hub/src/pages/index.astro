@@ -1,17 +1,21 @@
 ---
+import Footer from "@f0rbit/ui/landing/Footer.astro";
+import Hero from "@f0rbit/ui/landing/Hero.astro";
+import Section from "@f0rbit/ui/landing/Section.astro";
+import SiteCards from "@f0rbit/ui/landing/SiteCards.astro";
+import { href } from "@f0rbit/ui/landing/href";
 import { Anvil } from "lucide-astro";
-import DemoCard from "../components/DemoCard.astro";
+import { cards } from "../data/games";
 import "../styles/global.css";
 
-const subsystems = [
-	{ slug: "dungeon-walk", title: "dungeon-walk", description: "Procedurally generated floors with shadow-cast FOV. Walk the dungeon, find the staircase, descend." },
-	{ slug: "bestiary", title: "bestiary", description: "Five enemy archetypes — chaser, patroller, ranged, summoner, idle. Survive 60 seconds." },
-	{ slug: "arena", title: "arena", description: "Tactile combat with hitstop, camera shake, particles, sprite flash. Three waves of chasers." },
-	{ slug: "loot", title: "loot", description: "Pickups, inventory grid, equipment slots, composed stat modifiers, snapshot round-trip." },
-	{ slug: "progress", title: "progress", description: "XP and levels, perks, save/load via engine_store. Palette commands for dev." },
-	{ slug: "boss", title: "boss", description: "Three-phase scripted boss fight. Telegraphed slams, projectile spirals, summoned adds." },
-	{ slug: "hub", title: "hub", description: "Persistent home base. NPCs, dialogue trees, a graveyard of past runs." },
-];
+const manifests = import.meta.glob(["../../../subsystems/*/package.json", "../../../main/package.json"]);
+const built = new Set(Object.keys(manifests).map((path) => path.replace(/^(\.\.\/)+/, "")));
+
+const games = cards((path) => built.has(path));
+const live = games.filter((game) => game.href !== undefined);
+const planned = games.filter((game) => game.href === undefined);
+
+const summary = "An infinite dungeon crawler, built on @f0rbit/forge.";
 ---
 
 <html lang="en">
@@ -20,48 +24,34 @@ const subsystems = [
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>echo — an infinite dungeon crawler, built on @f0rbit/forge</title>
 		<meta name="description" content="An infinite dungeon crawler built on @f0rbit/forge. Seven small playable subsystems composing into the full game." />
-		<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/"}favicon.svg`} />
+		<link rel="icon" type="image/svg+xml" href={href("favicon.svg")} />
 	</head>
 	<body>
 		<main class="page">
-			<section class="hero">
-				<div class="hero-mark">
-					<Anvil aria-hidden="true" />
-				</div>
-				<h1>echo</h1>
-				<p>An infinite dungeon crawler, built on <code>@f0rbit/forge</code>.</p>
-			</section>
+			<Hero title="echo" summary={summary}>
+				<Anvil slot="mark" />
+				<Fragment slot="summary">An infinite dungeon crawler, built on <code>@f0rbit/forge</code>.</Fragment>
+			</Hero>
 
-			<section class="section">
-				<h2>Subsystems</h2>
-				<div class="grid">
-					{subsystems.map((s) => (
-						<DemoCard
-							title={s.title}
-							description={s.description}
-							slug={s.slug}
-							status={["dungeon-walk", "bestiary", "arena", "loot", "progress"].includes(s.slug) ? "live" : "planned"}
-						/>
-					))}
-				</div>
-			</section>
+			<Section id="live" title="Play a subsystem">
+				<SiteCards cards={live} />
+			</Section>
 
-			<section class="section">
-				<h2>The game</h2>
-				<div class="grid">
-					<DemoCard
-						title="main"
-						description="The composed game. Hub between runs, descend procedural floors, fight, level up, beat the boss every fifth, ascend or die. Coming after subsystems."
-						slug="main"
-						status="planned"
-					/>
-				</div>
-			</section>
+			{
+				planned.length > 0 && (
+					<Section id="soon" title="Coming soon">
+						<SiteCards cards={planned} />
+					</Section>
+				)
+			}
 
-			<footer>
-				<a href="https://www.npmjs.com/package/@f0rbit/forge">@f0rbit/forge</a>
-				<a href="https://github.com/f0rbit/echo">GitHub</a>
-			</footer>
+			<Footer
+				name="echo"
+				links={[
+					{ label: "@f0rbit/forge", href: "https://www.npmjs.com/package/@f0rbit/forge" },
+					{ label: "GitHub", href: "https://github.com/f0rbit/echo" },
+				]}
+			/>
 		</main>
 	</body>
 </html>
