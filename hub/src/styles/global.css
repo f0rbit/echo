@@ -57,6 +57,16 @@ body {
 	line-height: 1.55;
 }
 
+/* ui 1.x lays cards and sections out as flex columns and mutes button text. */
+.section,
+.card {
+	display: block;
+}
+
+.card .btn {
+	color: var(--accent);
+}
+
 .section h2 {
 	font-size: var(--text-xl);
 	margin: 0 0 var(--space-md) 0;
