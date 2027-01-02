@@ -63,6 +63,7 @@ One fixture per visual/stateful concern (see `docs/rendering.md` "Debug fixture 
 ## Step 6 — definition of done
 
 - [ ] `bun run verify` green from the repo root (typecheck all + tests + builds).
+- [ ] Entry in `hub/src/data/games.ts` (`test/hub-games.test.ts` fails without it). The hub shows it as live once its `package.json` exists.
 - [ ] Replay fixture recorded, `expected_hash` locked, replay test green.
 - [ ] Visual smoke on the served production build per `docs/verification.md` (curl freshness check + `__forge` screenshot).
 - [ ] `subsystems/<name>/FRICTION.md` started (Status section + numbered friction entries).

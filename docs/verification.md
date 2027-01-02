@@ -8,7 +8,7 @@
 bun run verify
 ```
 
-This runs, in order: hub typecheck (`astro check`) → every subsystem's `tsc --noEmit` → `bun test` (all replay-as-test fixtures) → `bun run build:all`. All four must pass. There is no partial credit — a red `verify` means the task is not done.
+This runs, in order: hub typecheck (`astro check`) → every subsystem's `tsc --noEmit` → `bun test` (all replay-as-test fixtures) → `bun run build:all` → `bun run hub:glyphs` (no arrows, ticks or emoji outside code in the built hub). All five must pass. There is no partial credit — a red `verify` means the task is not done.
 
 For focused iteration inside one subsystem:
 

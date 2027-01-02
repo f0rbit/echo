@@ -8,6 +8,7 @@
     "hub:build": "cd hub && bun run build",
     "hub:preview": "cd hub && bun run preview",
     "hub:typecheck": "cd hub && bun run typecheck",
+    "hub:glyphs": "cd hub && bun scripts/check-glyphs.ts",
     "subsystems:build": "for d in subsystems/*/; do [ -f \"$d/package.json\" ] || continue; (cd \"$d\" && bun run build) || exit 1; done",
     "main:build": "if [ -f main/package.json ]; then cd main && bun run build; fi",
     "build:all": "bun run hub:build && bun run subsystems:build && bun run main:build",
@@ -21,7 +22,7 @@
     "typecheck": "bun run hub:typecheck",
     "subsystems:typecheck": "for d in subsystems/*/; do [ -f \"$d/package.json\" ] || continue; (cd \"$d\" && bun run typecheck) || exit 1; done",
     "typecheck:all": "bun run typecheck && bun run subsystems:typecheck",
-    "verify": "bun run typecheck:all && bun test && bun run build:all",
+    "verify": "bun run typecheck:all && bun test && bun run build:all && bun run hub:glyphs",
     "gate": "bun run verify"
   },
   "devDependencies": {

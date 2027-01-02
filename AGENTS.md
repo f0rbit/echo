@@ -30,7 +30,7 @@ Static-only — GitHub Pages runs no server code. Naming clash: `hub/` (landing 
 
 ```sh
 bun install                 # all workspaces
-bun run verify              # typecheck (hub + all subsystems) + bun test + build:all — THE definition of done
+bun run verify              # typecheck (hub + all subsystems) + bun test + build:all + hub:glyphs — THE definition of done
 bun test                    # all replay-as-test fixtures (root)
 bun run build:all           # hub + subsystems + main
 bun run gate                # verify; what `ci signoff` runs

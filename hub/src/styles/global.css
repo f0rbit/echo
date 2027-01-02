@@ -1,103 +1,48 @@
 @import "@f0rbit/ui/styles";
 
-body {
-	background: var(--bg);
-	color: var(--fg);
-	font-family: var(--font);
-	margin: 0;
-	min-height: 100vh;
-}
-
 .page {
-	max-width: 920px;
-	margin: 0 auto;
-	padding: 4rem var(--space-lg);
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-xl);
-}
-
-.hero {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: center;
-	gap: var(--space-md);
-}
-
-.hero-mark {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 4.5rem;
-	height: 4.5rem;
-	border: 1px solid var(--border);
-	border-radius: var(--radius-lg);
-	background: var(--bg-alt);
-}
-
-.hero-mark svg {
-	width: 2.25rem;
-	height: 2.25rem;
-	color: var(--fg);
-}
-
-.hero h1 {
-	font-size: 3rem;
-	font-weight: 600;
-	margin: 0;
-	letter-spacing: -0.02em;
-}
-
-.hero p {
-	font-size: var(--text-lg);
-	color: var(--fg-muted);
-	margin: 0;
-	max-width: 540px;
-	line-height: 1.55;
-}
-
-.section h2 {
-	font-size: var(--text-xl);
-	margin: 0 0 var(--space-md) 0;
-	color: var(--fg);
-}
-
-.grid {
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: var(--space-md);
-}
-
-footer {
-	border-top: 1px solid var(--border);
-	padding-top: var(--space-md);
-	display: flex;
-	gap: var(--space-md);
-	justify-content: center;
-	color: var(--fg-muted);
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-lg);
+	max-width: 70rem;
+	margin-inline: auto;
+	padding: var(--space-lg);
 	font-size: var(--text-sm);
+	line-height: var(--text-sm-lh);
+	overflow-wrap: anywhere;
 }
 
-footer a {
+.page code {
+	font-size: var(--text-xs);
+}
+
+.page > .hero {
+	padding-bottom: var(--space-ml);
+	border-bottom: 1px solid var(--border-card);
+}
+
+.page .landing-section > h2 {
+	font-size: var(--text-lg);
+}
+
+/* Wraps the full-width card's description before it reaches its buttons. */
+.page .card-description {
+	max-width: 72ch;
+}
+
+/* The kit colours the primary card button's label with the accent; here it matches the others. */
+.page .site-cards .btn-primary {
 	color: var(--fg-muted);
-	text-decoration: none;
 }
 
-footer a:hover {
-	color: var(--fg);
+.page > footer.docs-footer {
+	margin-top: 0;
+	padding-bottom: 0;
 }
 
-@media (max-width: 600px) {
-	.grid {
-		grid-template-columns: 1fr;
-	}
-
-	.hero h1 {
-		font-size: 2.25rem;
-	}
-
+@media (max-width: 55rem) {
 	.page {
-		padding: 3rem var(--space-md);
+		gap: var(--space-ml);
+		padding: var(--space-ml);
 	}
 }
